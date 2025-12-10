@@ -1,0 +1,258 @@
+$grid-breakpoints: (
+  xs: 0,
+  sm: 560px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+  xxxl: 1800px
+);
+
+$container-max-widths: (
+  xs:320px,
+  sm: 500px,
+  md: 700px,
+  lg: 800px,     
+  xl: 1000px,    
+  xxl: 1100px,   
+  xxxl: 1400px 
+);
+
+@import "~bootstrap/scss/bootstrap";
+
+$bg-page: #caf0f8;
+$bg-surface: #90e0ef;
+$ink: #023e8a;
+$muted: #0077b6;
+$brand: #00A0E3;
+
+$radius: 12px;
+$shadow: 0 6px 16px rgba(0, 0, 0, .06);
+
+@mixin book-card-variant($base-color, $darken-amount: 0%) {
+  background: darken($base-color, $darken-amount);
+  border-radius: $radius;
+  border: none;
+  box-shadow: $shadow;
+  overflow: hidden;
+  color: $ink;
+  
+  .book-cover-wrap {
+    background: lighten(darken($base-color, $darken-amount), 15%); 
+  }
+  
+  .book-type-badge {
+    background: lighten($base-color, 20%);
+    color: darken($ink, 5%);
+  }
+}
+
+$base-card-color: $bg-surface;
+$color-cycle: 5; 
+
+@for $i from 1 through 20 {
+  .books-row > *:nth-child(#{$i}) .book-card {
+    $cycle-index: (($i - 1) % $color-cycle) + 1;
+    $darken-amount: ($cycle-index - 1) * 6%;
+    @include book-card-variant($base-card-color, $darken-amount);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: $bg-page;
+  color: $ink;
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.custom-navbar {
+  background: $bg-surface;
+  border-bottom: 1px solid rgba(0, 0, 0, .06);
+  padding-block: .75rem;
+}
+
+.logo-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: $brand;
+  box-shadow: $shadow;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.site-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: $ink;
+}
+
+.btn-primary {
+  background: $brand;
+  border-color: $brand;
+
+  &:hover {
+    background: darken($brand, 6%);
+    border-color: darken($brand, 6%);
+  }
+}
+
+.main-bg {
+  background: $bg-page;
+}
+
+.page-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: $ink;
+}
+
+.books-row {
+  row-gap: 28px;
+}
+
+.books-row > * {
+  .book-card {
+    max-width: 400px; // максимальная ширина карточки
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.book-card {
+  border-radius: $radius;
+  border: none;
+  box-shadow: $shadow;
+  overflow: hidden;
+  color: $ink;
+}
+
+.book-cover-wrap {
+  position: relative;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.book-card .card-img-top {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.book-type-badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+}
+
+.book-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+
+.book-text {
+  font-size: .9rem;
+  color: $muted;
+}
+
+.modal-content {
+  border-radius: $radius;
+}
+
+.modal-title {
+  color: $ink;
+  font-weight: 700;
+}
+
+.popover-link {
+  color: $brand;
+  cursor: pointer;
+  text-decoration: underline dotted;
+
+  &:hover {
+    color: darken($brand, 8%);
+  }
+}
+
+.page-footer {
+  background: $bg-surface;
+  border-top: 1px solid rgba(0, 0, 0, .06);
+  margin-top: 40px;
+}
+
+.footer-row {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-author {
+  font-size: 1rem;
+  color: $ink;
+}
+
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .8);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+  transition: all .2s ease;
+
+  &:hover {
+    background: $brand;
+    transform: translateY(-2px);
+  }
+}
+
+.social-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(10%) sepia(20%)
+    saturate(1500%) hue-rotate(180deg) brightness(90%);
+}
+
+.social-link:hover .social-img {
+  filter: brightness(0) invert(1);
+}
+
+.toast {
+  border-radius: 999px;
+}
+
+.toast-body i {
+  font-size: 1rem;
+}
