@@ -98,17 +98,43 @@ export const books = [
 ];
 
 
-// ==== функции для показа модалки ====
+let currentIndex = 0;
 
+
+// ==== ФУНКЦИЯ ПОКАЗА МОДАЛКИ ====
 export function showBookModal(id) {
-  const index = books.findIndex(b => b.id === id);
-  const book = index >= 0 ? books[index] : books[0];
+  const bookIndex = books.findIndex(b => b.id === id);
+  currentIndex = bookIndex >= 0 ? bookIndex : 0;
+
+  const book = books[currentIndex];
 
   document.getElementById('bookModalTitle').textContent = book.title;
   document.getElementById('bookModalBody').innerHTML = book.modalHtml;
 
-  // активируем поповеры
+  // Активируем popover
   document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => {
     new bootstrap.Popover(el);
   });
 }
+
+
+// ==== НАВИГАЦИЯ СТРЕЛКАМИ ВПРАВО / ВЛЕВО ====
+function setupKeyboardNavigation() {
+  document.addEventListener('keydown', (evt) => {
+    // навигация работает ТОЛЬКО если модалка открыта
+    if (!document.body.classList.contains('modal-open')) return;
+
+    if (evt.key === 'ArrowRight') {
+      currentIndex = (currentIndex + 1) % books.length;
+      showBookModal(books[currentIndex].id);
+    } 
+    
+    else if (evt.key === 'ArrowLeft') {
+      currentIndex = (currentIndex - 1 + books.length) % books.length;
+      showBookModal(books[currentIndex].id);
+    }
+  });
+}
+
+// Запускаем навигацию
+setupKeyboardNavigation();

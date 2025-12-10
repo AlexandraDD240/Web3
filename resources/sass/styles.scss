@@ -18,7 +18,7 @@ $container-max-widths: (
   xxxl: 1400px 
 );
 
-@import "~bootstrap/scss/bootstrap";
+@import "bootstrap/scss/bootstrap";
 
 $bg-page: #caf0f8;
 $bg-surface: #90e0ef;
@@ -196,6 +196,29 @@ body {
     color: darken($brand, 8%);
   }
 }
+
+.btn-edit {
+  background: $brand;
+  border-color: $brand;
+  color: white;
+
+  &:hover {
+    background: darken($brand, 5%);
+    border-color: darken($brand, 5%);
+  }
+}
+
+.btn-delete {
+  background: darken($brand, 10%);
+  border-color: darken($brand, 10%);
+  color: white;
+
+  &:hover {
+    background: darken($brand, 15%);
+    border-color: darken($brand, 15%);
+  }
+}
+
 
 .page-footer {
   background: $bg-surface;
